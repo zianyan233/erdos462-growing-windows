@@ -1,0 +1,15 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lake env lean -j2 -DwarningAsError=true Key.lean
+'VariableWindows.sharp_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VariableWindows.factor_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VariableWindows.weight_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VariableWindows.triple_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VariableWindows.triple_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VariableWindows.triple_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean: exit 0
+python3 check.py
+152 covers passed at all knots and interval midpoints; 294 sliding identities passed
+Integrated coefficients: 3/2 0 9/4 -3/4
+After moments: 3/2 0 27/2 -18
+Relative coefficients in 1/L: 1 0 81/4 -81/2
+Python: exit 0

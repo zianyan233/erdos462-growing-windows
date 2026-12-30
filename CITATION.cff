@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and specify the version used."
+type: software
+title: "Least prime factors in growing windows: separating two and three prime factors under RH"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+date-released: 2026-12-30
+repository-code: "https://github.com/zianyan233/erdos462-growing-windows"
+preferred-citation:
+  type: unpublished
+  title: "Least prime factors in growing windows: separating two and three prime factors under RH"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+  year: 2026
+  url: "https://github.com/zianyan233/erdos462-growing-windows/blob/main/paper/main.pdf"

@@ -1,0 +1,389 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfstartview={}]{hyperref}
+\setlength{\textwidth}{6.25in}
+\setlength{\oddsidemargin}{.125in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.56in}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\lpf}{P^{-}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\ee}{\mathrm{e}}
+\hypersetup{pdftitle={Least prime factors in growing windows: separating two and three prime factors under RH},pdfauthor={Yuanhongde Wang}}
+\title{Least prime factors in growing windows:\\separating two and three prime factors under RH}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the sum of the least prime factor of a composite integer divided
+by that integer, over $[x,x+H]$. Assuming the Riemann hypothesis, we give
+separate uniform estimates for semiprimes and for products of three primes
+when $\sqrt{x}\log^2 x\le H\le4x^{3/4}$. The latter contribution is
+asymptotic to $81H/(2x^{2/3}\log^3 x)$ if
+$H/(x^{2/3}\log^2 x)\to\infty$. At the upper end of the range this term
+exceeds the absolute error in the semiprime estimate. We also obtain a
+secondary term for polylogarithmically growing window coefficients.
+The argument uses Selberg's multiplicative mean square and a weighted
+two-prime estimate with a variable lower cutoff.
+\end{abstract}
+
+\section{The estimates}
+For $n>1$ let $\lpf(n)$ denote the least prime factor of $n$ and $\Omega(n)$
+its number of prime factors with multiplicity. Write
+\[
+ S_k=\sum_{\substack{x\le n\le x+H\\\Omega(n)=k}}\frac{\lpf(n)}{n},
+ \qquad S=\sum_{k\ge2}S_k.
+\]
+All endpoints are included. This is the composite interpretation of the
+Erd\H{o}s--Graham question discussed by Zhang~\cite{zhang}; including primes
+would introduce a unit contribution from each prime. Put
+\[
+ y=\sqrt{x},\quad L=\log y,\quad Z=y^{2/3},\quad
+ W=\log(1+H/x),\quad C=\frac{H}{4yL^2},\quad D=\frac{H}{Z^2L^2}.
+\]
+In the paper RH always means the classical Riemann hypothesis for $\zeta$.
+We make it an explicit hypothesis, independently of the status of any
+proposed proof.
+
+\begin{theorem}\label{th:main}
+Assume RH. For all sufficiently large real $x$, uniformly in
+$4yL^2\le H\le4y^{3/2}$, with absolute implied constants,
+\begin{align}
+ S_2 &= W\int_{\sqrt y}^{y}\frac{\dd s}{\log s\,(2L-\log s)}
+       +O(\log(2+C)), \label{eq:two}\\
+ S_3 &= W\int_{\sqrt y}^{Z}\frac{\dd s}{\log s}
+          \int_{\log s}^{L-(\log s)/2}
+          \frac{\dd t}{t(2L-\log s-t)}
+        +O\left(\frac{\log(2+D)}{L}\right),\label{eq:three}\\
+ \sum_{k\ge4}S_k &\ll 1/L. \label{eq:tail}
+\end{align}
+\end{theorem}
+
+\begin{corollary}\label{cor:three}
+In the same range,
+\begin{equation}\label{eq:thirdexp}
+ S_3=\frac{81D}{16L}
+ \left(1+\frac{81}{4L^2}-\frac{81}{2L^3}+O(L^{-4})\right)
+ +O\left(\frac{\log(2+D)}{L}\right).
+\end{equation}
+In particular $S_3\sim81D/(16L)$ whenever $D\to\infty$.
+If $H=4x^{3/4}$, the difference between $S$ and the integral main term
+of \eqref{eq:two} is asymptotic to $81y^{1/6}/(4L^3)$.
+\end{corollary}
+
+\begin{corollary}\label{cor:two}
+Fix $A>0$ and an integer $J\ge0$ with $2J+2\ge A$.
+For $1\le C\le L^A$, under RH,
+\[
+ S=4C\sum_{j=0}^{J}\frac{(2j)!}{L^{2j}}+O_{A,J}(\log(2+C)).
+\]
+Thus $C=L^3$ gives $S=4L^3+8L+O(\log L)$.
+\end{corollary}
+
+\paragraph{Relation to prior work.}
+Zhang~\cite{zhang} studies the fixed-$C$ problem and an average over the
+starting point. Mori~\cite{mori} and Henriksson~\cite{early} give RH
+lower bounds. Martins~\cite{martins} obtains positivity for every fixed
+coefficient and an $O(\sqrt C)$ limiting error under RH. His argument also uses
+a Selberg mean square. Henriksson's Fourier preprint~\cite[Theorem 1]{fourier}
+gives, for fixed $C\ge2$,
+$\limsup_{x\to\infty}|S-4C|\le(2/\pi^2)\log C+O(1)$ under RH.
+It already uses a two-factor convolution and triangular windows.
+We do not improve this constant or prove $S=4C+o(1)$ for fixed $C$.
+Nor is the qualitative growing-$C$ equivalence our point: one can
+partition a long window of length $o(x)$ into successive windows of
+large fixed coefficient and use a fixed-coefficient limiting estimate.
+Instead we retain the prime logarithms and estimate the error on each
+scale before taking limits. The estimate with a varying cutoff and
+a different weight can then be summed over the smallest of three primes.
+
+\section{A two-prime estimate with a cutoff}
+Throughout the proof of Theorem~\ref{th:main}, $W\le4y^{-1/2}$.
+Let
+\[
+ Z\le Y\le y,\quad \sqrt y\le P\le Y,\quad
+ M=\log Y,\quad T=\log(Y/P),\quad d=M^2/Y,\quad Q=W/d.
+\]
+For $\alpha=0,1$ put
+\[
+ w_\alpha(r)=\frac{\ee^{(1-\alpha)r}M^2}{M^2-r^2},
+ \quad \kappa_0=1,\quad \kappa_1=1+T.
+\]
+The weight is only used for $r$ near $[-T,0]$. In the case $\alpha=1$
+we impose the additional restriction $Y\le y^{3/4}$.
+
+\begin{lemma}\label{lem:pair}
+Under RH, with these conventions, the sum over primes $p,q$ satisfies
+\[
+ \sum_{\substack{P\le p\le Y\\Y^2\le pq\le Y^2\exp W}}
+ \frac{(Y/p)^\alpha}{q}
+ = Q\int_{-T}^0 w_\alpha(r)\dd r+O\big(\kappa_\alpha\log(2+Q)\big).
+\]
+The constants are absolute. In particular this includes $P=Y$ and $Q<1$.
+\end{lemma}
+
+\subsection{Local prime estimates}
+Define the locally finite measure and its averages by
+\[
+ \nu=\sum_{p\ {\rm prime}}\frac{\log p}{p}\delta_{\log(p/Y)},\quad
+ A_h(r)=\frac{\nu((r-h/2,r+h/2])}{h},\qquad E_h=A_h-1 .
+\]
+Take $d\le h\le\max(W,2d)\ll y^{-1/2}$. All required blocks of length
+at most one have $Y\exp(r)\asymp X$ for $\sqrt y\ll X\ll y^{3/2}$.
+For every subinterval $J$ in such a block we have
+\begin{equation}\label{eq:ms}
+ \int_J |E_h|^2\dd r\ll\frac{L^2}{hX},
+ \qquad \left|\int_J E_h\dd r\right|\ll\frac{L^2}{\sqrt X}.
+\end{equation}
+Here and below scale comparisons use fixed absolute factors.
+
+For the first bound use Selberg's RH estimate as recorded in
+\cite[p.~448]{mv}. For $1/B\le\eta\le1/\log B$ it gives
+\[
+ \int_0^B|\psi((1+\eta)t)-\psi(t)-\eta t|^2\frac{\dd t}{t^2}
+ \ll\eta\log^2 B ,
+\]
+where $\psi(t)=\sum_{n\le t}\Lambda(n)$. Put $t=Y\exp(r-h/2)$,
+$\eta=\exp h-1\asymp h$. On each dyadic piece $[U,2U]$ with $U\asymp X$
+the unweighted square integral is $O(\eta U^2 L^2)$ by taking $B=2U$
+if $\eta U\ge1$. If $\eta U<1$, each window meets at most two integers,
+each present on a set of $t$ of length $O(\eta U)$; the main term alone
+costs $O(U(\eta U)^2)$. This gives the same bound. Division by
+$(\eta t)^2$ and the substitution $\dd r=\dd t/t$ yield the first
+estimate for the normalized $\psi$ window.
+
+For each exponent $k\ge2$, consecutive $k$th powers near $X$ have gap
+$\gg\sqrt X$. Thus the proper powers have total $\Lambda$-weight
+$O(L^2(1+h\sqrt X))$ in a window. If $h\sqrt X\le1$, their support in
+$r$ has length $O(h\sqrt X L)$ by counting all powers in the block.
+The normalized square cost is then $O(L^5/(hX^{3/2}))$.
+Otherwise their normalized size is $O(L^2/\sqrt X)$, whose square
+is admissible since $hL^2\ll1$. On primes, changing $1/(\eta t)$
+to $1/(hp)$ costs a relative $O(h)$. By positivity the square cost
+is $O(h^2(1+L^2/(hX)))$, admissible because $h^3X\ll1$.
+
+For the second bound, RH gives
+$\vartheta(t)=t+O(\sqrt t\log^2 t)$ by \cite[Theorem 13.1]{mv}
+and removal of proper powers. Partial summation bounds the discrepancy
+of $\nu$ from length on every subinterval of a slightly enlarged block
+by $O(L^2/\sqrt X)$. Average the discrepancies over shifts between
+$-h/2$ and $h/2$. There is no loss of $1/h$.
+
+\subsection{The cost of one triangular test}
+Put $\tau_h(t)=(1-|t|/h)_+$ and
+\[
+ B(F)=\frac1d\int_{[-T,0]}\int_{\mathbb R}
+       w_\alpha(u)F(u+v)\dd\nu(v)\dd\nu(u).
+\]
+We claim that for $0\le z\le W$ and the preceding range of $h$,
+\begin{equation}\label{eq:tent}
+ B(\tau_h(\cdot-z))=\frac hd\int_{-T}^0 w_\alpha(r)\dd r
+                       +O(\kappa_\alpha).
+\end{equation}
+The point of the normalization is that this error does not grow with
+$h/d$. To see this, first consider
+\[
+ I=\frac hd\int_{-T}^0 w_\alpha(r)A_h(r)A_h(z-r)\dd r.
+\]
+On the interval enlarged at each end by $2\max(W,2d)$,
+$|r|/M\le 1/2+o(1)$, since $T\le M-L/2$. Hence
+$w_\alpha(r)\asymp\exp((1-\alpha)r)$ and
+$|w_\alpha'(r)|\ll w_\alpha(r)$. On the part where $-j-1\le r\le-j$,
+$j\ge0$ integral, the two scales are $X_1\asymp Y\ee^{-j}$ and
+$X_2\asymp Y\ee^j$. Expand the product in $I$ about $1$. The quadratic
+error on this piece is, by Cauchy--Schwarz and \eqref{eq:ms},
+\[
+ \ll \ee^{-(1-\alpha)j}\frac hd\frac{L^2}{h\sqrt{X_1X_2}}
+ \ll \ee^{-(1-\alpha)j}.
+\]
+For the linear terms integrate by parts using the primitive estimate
+in \eqref{eq:ms}. Their combined cost on the piece is
+\[
+ \ll \ee^{-(1-\alpha)j}\frac hd\frac{L^2}{\sqrt Y}\ee^{j/2}.
+\]
+For $\alpha=0$ summing this gives $O(L^2/\sqrt Y+W\sqrt Y)=O(1)$.
+For $\alpha=1$ use $\ee^{j/2}\le\sqrt{Y/P}$, so the per-piece cost
+is $O(L^2/\sqrt P+WY/\sqrt P)=O(1)$ by $Y\le y^{3/4}$.
+Thus $I$ equals the right side of \eqref{eq:tent}.
+
+For fixed atoms $u,v$ the overlap in $r$ of their two boxes, before
+the cutoff, has length $h\tau_h(u+v-z)$. Replacing $w_\alpha(r)$ by
+$w_\alpha(u)$ on the overlap costs $O(hI)$ by positivity and the
+bounded logarithmic derivative. This is $O(\kappa_\alpha)$ because
+$\int_{-T}^0w_\alpha\ll\kappa_\alpha$ and $h^2Y\ll1$.
+Transferring the cutoff from $r$ to $u$ only affects atoms within $h$
+of either endpoint and corresponding $v$ in intervals of length $O(h)$.
+Each normalized pair has mass $O(1/Y)$ as $pq\asymp Y^2$.
+Counting even all integers bounds the endpoint cost by
+\[
+ \ll\frac{(1+hY)^2+(1+hP)(1+hY^2/P)}{Y}\ll1
+\]
+using $h^2Y\ll1$ and $hY/P\ll1$. This handles even the degenerate
+cutoff $T=0$ and proves \eqref{eq:tent}.
+
+\subsection{From triangles to a closed interval}
+Let $A=d^{-1}\int_{-T}^0 w_\alpha$ and let $E\ll\kappa_\alpha$ bound
+the absolute errors in \eqref{eq:tent}. For $W=2b\ge2d$ define
+$\rho_b(t)=\ind_{t\ge0}(1-t/b)_+$. Pointwise on $\mathbb R$,
+\begin{align*}
+ \ind_{[0,2b]}(s)&=\tau_b(s-b)+\rho_b(s)+\rho_b(2b-s),\\
+ \rho_{2h}(s)&=\rho_h(s)+\tfrac12\tau_h(s-h).
+\end{align*}
+Halve the width of both ramps $n$ times until $d\le b/2^n<2d$.
+The remaining ramps each lie between zero and their full tent.
+Thus each final ramp differs in mass from $(b/2^n)A/2$ by at most
+$dA+E$. Each halving costs at most $E$ for the two ramps together,
+and the central tent costs $E$. It follows that
+\[
+ |B(\ind_{[0,W]})-WA|\le 2dA+(3+n)E .
+\]
+For $W<2d$ simply majorize the indicator by $2\tau_{2d}(\cdot-W/2)$.
+As $dA\ll\kappa_\alpha$, the error in either case is
+$O(\kappa_\alpha\log(2+Q))$.
+
+Finally, for $u=\log(p/Y)$ and $s=\log(pq/Y^2)\in[0,W]$ the exact
+mass per pair in this test is
+\[
+ \frac{(Y/p)^\alpha}{q}
+ \frac{(M+u)(M-u+s)}{M^2-u^2}
+ =\frac{(Y/p)^\alpha}{q}\left(1+\frac{s}{M-u}\right).
+\]
+Dropping the nonnegative correction costs
+$O((W/M)\kappa_\alpha(1+Q))=O(\kappa_\alpha)$ since $W^2Y\ll1$.
+This proves Lemma~\ref{lem:pair}.
+
+\section{Separating the prime factors}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The entire contribution from least prime factors $p\le2\sqrt y$ is
+\[
+ \le\sum_{p\le2\sqrt y}\left(\frac Hp+1\right)\frac p{y^2}
+ \ll\frac{H\sqrt y+y}{y^2 L}\ll\frac1L
+\]
+by the elementary upper bound for the prime counting function.
+This proves \eqref{eq:tail} since $n^{1/4}\le2\sqrt y$, and allows us
+to omit $p<\sqrt y$ below.
+
+For $n=pq$, $p\le q$, the part with $p>y$ has both primes in
+$[y,y\exp W]$ and costs $O((1+Wy)^2/y)=O(1)$. Apply
+Lemma~\ref{lem:pair} with $Y=y$, $P=\sqrt y$, $\alpha=0$.
+Here $Q\le4C$ and $s=y\exp r$ gives \eqref{eq:two}.
+
+For $n=pqr$, $p\le q\le r$, if $p>Z$ all three primes belong to
+$[Z,Z\exp W]$. The resulting cost is $O((1+WZ)^3/Z^2)=O(y^{-5/6})$.
+For $\sqrt y\le p\le Z$ put
+\[
+ Y=y/\sqrt p,\quad P=p,\quad M=\log Y,\quad
+ T=\log(Y/p)=\tfrac32\log(Z/p).
+\]
+Then $Z\le Y\le y^{3/4}$. If $q>Y$, both remaining primes are in
+$[Y,Y\exp W]$, each pair contributing at most $1/Y^2$. Over all $p$
+this costs $O(Z(Z^{-2}+W^2))=O(y^{-1/3})$.
+Otherwise apply Lemma~\ref{lem:pair} to $q,r$ with $\alpha=1$ and
+divide by $Y$ to obtain the weight $1/(qr)$, not $1/r$. Since
+$qr\ge Y^2$ and $q\le Y$, the ordering is automatic. Neither repeated
+factors nor the endpoint $q=Y$ require multiplicity corrections.
+
+Substituting $t=M+u$ in the integral of the lemma gives, for this $p$,
+\[
+ W f(p)+O\left(\frac{(1+T)\log(2+Q)}Y\right),
+ \qquad f(s)=\int_{\log s}^{L-(\log s)/2}
+ \frac{\dd t}{t(2L-\log s-t)} .
+\]
+On the block $Z/2^{j+1}<p\le Z/2^j$ we have $T\ll j+1$,
+$Y\asymp Z2^{j/2}$ and $Q\ll D2^{j/2}$. Only blocks reaching
+$\sqrt y$ occur, so each contains $O(Z2^{-j}/L)$ primes. The total
+absolute error is therefore
+\[
+ \ll\frac1L\sum_{j\ge0}(1+j)2^{-3j/2}(\log(2+D)+j)
+ \ll\frac{\log(2+D)}L .
+\]
+Both factors in the denominator defining $f$ are comparable to $L$.
+Differentiating the integrand and endpoints gives $f(s)\ll1/L$ and
+$|f'(s)|\ll1/(sL^2)$. Using $\pi(s)-\Li(s)\ll\sqrt s\log s$ under RH,
+partial summation replaces $W\sum_p f(p)$ in this range by
+$W\int_{\sqrt y}^Z f(s)\dd s/\log s$ at cost
+$O(W\sqrt Z)=O(y^{-1/6})$, proving \eqref{eq:three}.
+\end{proof}
+
+\section{The two expansions}
+\begin{proof}[Proof of Corollary~\ref{cor:three}]
+Set $a=\log Z=2L/3$, $s=Z\ee^{-v}$ and $t=a+vz$ in \eqref{eq:three}.
+Its integral main term becomes
+\[
+ \frac{WZ}{a^3}\int_0^{L/6}\ee^{-v}v
+ \int_{-1}^{1/2}\frac{\dd z\,\dd v}{(1-b)(1+bz)(1+b(1-z))},
+ \qquad b=v/a\le1/4.
+\]
+The denominator equals $1-q$ with
+$q=(1-z+z^2)b^2+z(1-z)b^3$. In particular the linear term cancels.
+Since $|q|\le4b^2$, the error in replacing $1/(1-q)$ by $1+q$
+is at most $32b^4$. Integration in $z$ gives
+\[
+ \frac32+\frac94 b^2-\frac34 b^3+O(b^4).
+\]
+The remainder integrates against $v\ee^{-v}$ to $O(L^{-4})$.
+Extending just the polynomial moments to infinity costs
+$O(\ee^{-L/6}(1+L))$, so the main term is
+\[
+ \frac{WZ}{a^3}\left(\frac32+\frac{27}{2a^2}-\frac{18}{a^3}
+                    +O(L^{-4})\right).
+\]
+As $WZ=DL^2(1+O(y^{-1/2}))$, this yields \eqref{eq:thirdexp}.
+The ratio of the separate additive error to $D/L$ tends to zero for
+$D\to\infty$, even when $D/L$ tends to zero.
+At $H=4x^{3/4}$ the leading term is $81y^{1/6}/(4L^3)$, which
+dominates $\log(2+C)\ll L$. Here one must retain the integral
+in \eqref{eq:two}: a fixed-order expansion of it would mask this term.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:two}]
+For $C\le L^A$, \eqref{eq:thirdexp} and \eqref{eq:tail} together
+cost $O(1/L)$. In \eqref{eq:two} put $s=y\ee^{-t}$ to get
+\[
+ \frac{Wy}{L^2}\int_0^{L/2}\frac{\ee^{-t}}{1-t^2/L^2}\dd t,
+ \qquad \frac{Wy}{L^2}=4C+O(C^2L^2/y).
+\]
+The geometric expansion through degree $J$ in $t^2/L^2$ has integrated
+error at most $(4/3)(2J+2)!/L^{2J+2}$. Extending the polynomial moments
+to infinity contributes $O_J(\ee^{-L/2})$ before multiplication by
+$Wy/L^2$. This proves the assertion since $C/L^{2J+2}\le1$.
+\end{proof}
+
+\paragraph{Verification and provenance.}
+The accompanying Lean file proves the abstract passage from triangular
+tests to the closed interval for $W\ge2d$, the logarithmic weight
+identity, and algebraic remainder and scaling lemmas. The abstract mass
+can be taken on just the finitely many pair atoms in the union of the
+test supports. The prime estimates, their summation and the analytic
+conclusions are paper arguments, not Lean theorems. Rational regression
+tests check the coefficients and sample tent decompositions. AI tools
+assisted with derivations, literature comparison, writing and checking.
+This is a conditional preprint, not a claim of priority or peer review.
+
+\begin{thebibliography}{9}
+\bibitem{early} A. Henriksson, \emph{A solution to the composite form of
+Erd\H{o}s problem 462 under the Riemann hypothesis}, 2026.
+\href{https://doi.org/10.5281/zenodo.24422158}{doi:10.5281/zenodo.24422158}.
+\bibitem{fourier} A. Henriksson, \emph{A Fourier bound under RH for the
+composite sum in Erd\H{o}s problem 462}, 2026.
+\href{https://doi.org/10.5281/zenodo.24516704}{doi:10.5281/zenodo.24516704}.
+\bibitem{martins} P. Martins, \emph{Least prime factors in short intervals
+under the Riemann hypothesis}, 2026.
+\href{https://doi.org/10.5281/zenodo.24431352}{doi:10.5281/zenodo.24431352}.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan,
+\emph{Multiplicative Number Theory I: Classical Theory},
+Cambridge University Press, 2007, Chapter 13.
+\bibitem{mori} R. Mori, \emph{A remark on Erd\H{o}s Problem \#462:
+the Riemann Hypothesis suffices}, 2026.
+\href{https://doi.org/10.5281/zenodo.24210937}{doi:10.5281/zenodo.24210937}.
+\bibitem{zhang} X. Zhang, \emph{On the sum of least prime factors in
+short intervals}, 2026.
+\href{https://arxiv.org/abs/2608.24930v2}{arXiv:2608.24930v2}.
+\end{thebibliography}
+\end{document}
