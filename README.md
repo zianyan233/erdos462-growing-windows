@@ -1,5 +1,7 @@
 # Least prime factors in growing windows: separating two and three prime factors under RH
 
+[Zenodo archive](https://doi.org/10.5281/zenodo.25835320)
+
 **Yuanhongde Wang · Conditional preprint · 30 December 2026**
 
 [Paper (PDF)](paper/main.pdf) · [TeX](paper/main.tex) · [Lean](Key.lean) · [Verification log](VERIFICATION.txt)
